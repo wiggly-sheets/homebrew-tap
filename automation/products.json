@@ -107,7 +107,7 @@
     {
       "name": "tfm",
       "repo": "wiggly-sheets/tfm-tui-mac",
-      "template": "automation/templates/tfm.rb",
+      "template": "automation/templates/tfm.rb.tmpl",
       "target": "tfm.rb",
       "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [

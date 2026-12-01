@@ -89,36 +89,32 @@ again.
 
 ## The templates and the lint
 
-The tap's own CI runs `brew style` on the whole tap, so the templates are
-linted as well. Homebrew's RuboCop configuration only allows the frozen string
-literal comment to be missing from files that live under a `Casks` or a
-`Formula` directory, and the templates live in `automation/templates`. Every
-template therefore starts with the frozen string literal comment and an empty
-line:
+The tap's own CI runs `brew style` on the whole tap, and Homebrew's RuboCop
+configuration parses every `.rb` file it finds. A cask template is safe: it is
+a block, not a class, so it never collides with the generated cask. Every cask
+template is named `<product>.rb` and starts with the frozen string literal
+comment and an empty line:
 
     # frozen_string_literal: true
 
 The empty line is required as well: Homebrew's RuboCop configuration wants an
 empty line after the magic comment.
 
-The rendered tap file must carry neither the comment nor the empty line.
+A formula template cannot be linted that way. The template and the generated
+formula both open a class of the same name and both define `install`, so the
+`Lint/DuplicateMethods` cop reports the template as a duplicate. A disable
+comment does not settle it: the same cop reports the comment as redundant as
+soon as the generated file is absent, which happens in the commit that deletes
+the generated file. A formula template is therefore named
+`<product>.rb.tmpl`. The lint of the tap skips that suffix, so the class of the
+formula exists only once in the tap, and the rendered formula is the file the
+lint checks.
+
+The rendered tap file must carry neither the magic comment nor the empty line.
 Homebrew's own cask files do not freeze their strings, and a frozen string in a
 cask can break the cask DSL at runtime. The generator removes the comment and
 the empty line from the template before it renders it, so the file in the tap
 starts with the marker line and holds no frozen string literal comment.
-
-A template also holds the RuboCop directives that the template itself needs.
-The formula of tfm carries this directive:
-
-    # rubocop:disable FormulaAudit/Checksum, FormulaAudit/ChecksumCase, Lint/DuplicateMethods
-    # rubocop:enable FormulaAudit/Checksum, FormulaAudit/ChecksumCase, Lint/DuplicateMethods
-
-The digest of a template is a placeholder and not a real sha256, so the
-`FormulaAudit` cops would report it. The formula of the template and the
-formula in the tap hold the same method, so the `Lint/DuplicateMethods` cop
-would report the method of the template as a duplicate. The directive turns
-both reports off for the template. The generator removes the directives before
-it renders a template, so they never reach the tap.
 
 ## The shell script and the lint
 

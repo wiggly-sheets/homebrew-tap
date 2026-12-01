@@ -39,7 +39,7 @@ brew untap wiggly-sheets/homebrew-tap
 
 ## How the tap stays current
 
-The tap renders this formula from its own template, `automation/templates/tfm.rb`, and follows the latest stable release of the upstream repository. A new upstream release reaches the tap without any manual step.
+The tap renders this formula from its own template, `automation/templates/tfm.rb.tmpl`, and follows the latest stable release of the upstream repository. A new upstream release reaches the tap without any manual step.
 
 The rules for the tap live in `AGENTS.md`. The mechanics of the generator live in `automation/README.md`.
 

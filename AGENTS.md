@@ -4,7 +4,7 @@
 
 This repository is the one Homebrew tap for every wiggly-sheets product. It is the tap `wiggly-sheets/homebrew-tap`, and it holds ten casks under `Casks/` and one formula, `tfm.rb`, at the root of the repository.
 
-Every cask and every formula in the tap is generated output. The source of truth is the template of the product, `automation/templates/<product>.rb`, together with the entry of the product in `automation/products.json`. The generator that turns the two into a tap file is `automation/sync-tap.sh`.
+Every cask and every formula in the tap is generated output. The source of truth is the template of the product, `automation/templates/<product>.rb` for a cask and `automation/templates/<product>.rb.tmpl` for a formula, together with the entry of the product in `automation/products.json`. The generator that turns the two into a tap file is `automation/sync-tap.sh`.
 
 Never hand edit a file under `Casks/` and never hand edit the formula at the root. Edit the template and let the generator write the tap file. A hand edit does not survive a run of the generator. The generator compares the body of the tap file with the new render. When those differ, it re-renders the template with the version and digests already in the tap file. A match means the tap file is the generated output of the previous release, and the new release updates it. When neither body matches, the generator skips that product and leaves its file alone. The other products still sync and the daily job turns red. The skipped product keeps the version it has in the tap until someone fixes the hand edit. The run fails on purpose, so that a hand edit is never overwritten silently.
 
@@ -40,7 +40,7 @@ To start the job by hand, open the Actions tab of the repository, choose the wor
 ## A completely new product
 
 1. Publish the first release of the product upstream. It needs the asset and the checksum file, in the shape described above.
-2. Write the template in `automation/templates/<product>.rb`. Follow the shape of an existing template: the frozen string literal comment, an empty line, the marker line that names the template, and the placeholders that the generator replaces.
+2. Write the template in `automation/templates/<product>.rb` for a cask and in `automation/templates/<product>.rb.tmpl` for a formula. Follow the shape of an existing template: the marker line that names the template and the placeholders that the generator replaces. A cask template also starts with the frozen string literal comment and an empty line, because the lint of the tap parses it; a formula template carries neither, because a `.rb` formula template would be parsed as a second copy of the formula.
 3. Add the entry of the product in `automation/products.json`. The entry names the upstream repository, the template, the path that the rendered file takes in the tap, the version placeholder, one pattern and one placeholder per asset, and the checksum file.
 4. Run the generator in dry run mode and read the report: `automation/sync-tap.sh --dry-run --product <product>`. The report says whether the release resolved, whether the digests agreed and whether the rendered file passes the lint. It writes nothing to the repository.
 5. Commit the template and the configuration. Do not commit a rendered cask, because the generator writes that file.
