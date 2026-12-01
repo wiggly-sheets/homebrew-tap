@@ -10,13 +10,13 @@
 class Tfm < Formula
   desc "Mouse-first terminal file manager"
   homepage "https://github.com/wiggly-sheets/tfm-tui-mac"
-  version "VERSION_PLACEHOLDER"
 
+  # No version stanza: Homebrew scans the version from the asset name in the URL.
   if Hardware::CPU.arm?
-    url "https://github.com/wiggly-sheets/tfm-tui-mac/releases/download/v#{version}/tfm-#{version}-arm64-macos.gz"
+    url "https://github.com/wiggly-sheets/tfm-tui-mac/releases/download/vVERSION_PLACEHOLDER/tfm-VERSION_PLACEHOLDER-arm64-macos.gz"
     sha256 "SHA256_ARM_PLACEHOLDER"
   else
-    url "https://github.com/wiggly-sheets/tfm-tui-mac/releases/download/v#{version}/tfm-#{version}-x86_64-macos.gz"
+    url "https://github.com/wiggly-sheets/tfm-tui-mac/releases/download/vVERSION_PLACEHOLDER/tfm-VERSION_PLACEHOLDER-x86_64-macos.gz"
     sha256 "SHA256_INTEL_PLACEHOLDER"
   end
 
