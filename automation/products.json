@@ -193,6 +193,20 @@
         }
       ],
       "sidecar": "checksums.txt"
+    },
+    {
+      "name": "borders",
+      "repo": "wiggly-sheets/JankyBorders",
+      "template": "automation/templates/borders.rb.tmpl",
+      "target": "borders.rb",
+      "version_placeholder": "VERSION_PLACEHOLDER",
+      "assets": [
+        {
+          "pattern": "borders-{version}-macos.gz",
+          "placeholder": "SHA256_PLACEHOLDER"
+        }
+      ],
+      "sidecar": "checksums.txt"
     }
   ]
 }
