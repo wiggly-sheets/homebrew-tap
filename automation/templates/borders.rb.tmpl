@@ -29,7 +29,10 @@ class Borders < Formula
   depends_on macos: :sonoma
 
   def install
-    bin.install Dir["borders-*macos"].first => "borders"
+    # Releases up to 2.0.1 stored their original name in the gzip header, so
+    # Homebrew's gunzip -N restores "borders" instead of the asset name.
+    binary = Dir["borders-*macos"].first || "borders"
+    bin.install binary => "borders"
   end
 
   test do
