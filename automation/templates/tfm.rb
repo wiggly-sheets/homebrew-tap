@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # Generated from automation/templates/tfm.rb. Edit the template, not this file.
-# rubocop:disable FormulaAudit/Checksum, FormulaAudit/ChecksumCase, Lint/DuplicateMethods
+# rubocop:disable FormulaAudit/Checksum, FormulaAudit/ChecksumCase
 # Homebrew formula for tfm-tui-mac.
 #
 # tfm is a CLI tool, not a GUI app, so it is a formula rather than a cask.
@@ -32,4 +32,4 @@ class Tfm < Formula
     system "#{bin}/tfm", "--version"
   end
 end
-# rubocop:enable FormulaAudit/Checksum, FormulaAudit/ChecksumCase, Lint/DuplicateMethods
+# rubocop:enable FormulaAudit/Checksum, FormulaAudit/ChecksumCase
