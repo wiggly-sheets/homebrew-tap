@@ -14,8 +14,13 @@ class Borders < Formula
   homepage "https://github.com/wiggly-sheets/JankyBorders"
 
   # No version stanza: Homebrew scans the version from the asset name in the URL.
-  url "https://github.com/wiggly-sheets/JankyBorders/releases/download/vVERSION_PLACEHOLDER/borders-VERSION_PLACEHOLDER-macos.gz"
-  sha256 "SHA256_PLACEHOLDER"
+  if Hardware::CPU.arm?
+    url "https://github.com/wiggly-sheets/JankyBorders/releases/download/vVERSION_PLACEHOLDER/borders-VERSION_PLACEHOLDER-arm64-macos.gz"
+    sha256 "SHA256_ARM_PLACEHOLDER"
+  else
+    url "https://github.com/wiggly-sheets/JankyBorders/releases/download/vVERSION_PLACEHOLDER/borders-VERSION_PLACEHOLDER-x86_64-macos.gz"
+    sha256 "SHA256_INTEL_PLACEHOLDER"
+  end
 
   head "https://github.com/wiggly-sheets/JankyBorders"
 

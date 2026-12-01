@@ -202,8 +202,12 @@
       "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
-          "pattern": "borders-{version}-macos.gz",
-          "placeholder": "SHA256_PLACEHOLDER"
+          "pattern": "borders-{version}-arm64-macos.gz",
+          "placeholder": "SHA256_ARM_PLACEHOLDER"
+        },
+        {
+          "pattern": "borders-{version}-x86_64-macos.gz",
+          "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
       ],
       "sidecar": "checksums.txt"

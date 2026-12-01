@@ -17,7 +17,7 @@ A window border system for macOS. borders draws colored outlines around focused 
 ## Requirements
 
 - macOS 14 or later
-- Apple Silicon (arm64) and Intel (x86_64), shipped as one universal binary
+- Apple Silicon (arm64) and Intel (x86_64) builds
 - Optional: yabai or AeroSpace to start borders with your window manager
 
 ## How the tap stays current
