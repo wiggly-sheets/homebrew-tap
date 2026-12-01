@@ -33,6 +33,8 @@ class Borders < Formula
     # Homebrew's gunzip -N restores "borders" instead of the asset name.
     binary = Dir["borders-*macos"].first || "borders"
     bin.install binary => "borders"
+    # The gzip header carries no mode, so the staged file arrives as 0644.
+    chmod 0555, bin/"borders"
   end
 
   test do
