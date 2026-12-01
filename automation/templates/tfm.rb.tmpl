@@ -25,7 +25,11 @@ class Tfm < Formula
   depends_on macos: :ventura
 
   def install
-    bin.install Dir["tfm-*macos"].first => "tfm"
+    # The gzip header may restore a name of its own, so fall back to "tfm".
+    binary = Dir["tfm-*macos"].first || "tfm"
+    bin.install binary => "tfm"
+    # The gzip header carries no mode, so the staged file arrives as 0644.
+    chmod 0555, bin/"tfm"
   end
 
   test do
