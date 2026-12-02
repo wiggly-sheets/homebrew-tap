@@ -14,11 +14,11 @@ class Borders < Formula
   homepage "https://github.com/wiggly-sheets/JankyBorders"
 
   if Hardware::CPU.arm?
-    url "https://github.com/wiggly-sheets/JankyBorders/releases/download/v2.1.1/borders-2.1.1-arm64-macos.gz"
-    sha256 "7bf38ff64fa868ff4c9d5d949b6ed13af01ec20193a578e184bcbf9dd6599858"
+    url "https://github.com/wiggly-sheets/JankyBorders/releases/download/v2.1.2/borders-2.1.2-arm64-macos.gz"
+    sha256 "fae10b349027ff63d47ff9aaa05cc83aa4c8680b2e833d89b25e5faf91c8fe65"
   else
-    url "https://github.com/wiggly-sheets/JankyBorders/releases/download/v2.1.1/borders-2.1.1-x86_64-macos.gz"
-    sha256 "57b5c0d6bffcc72fdcf775b30fd6af86644d0d868cf10a74b6423ffc7e53de0a"
+    url "https://github.com/wiggly-sheets/JankyBorders/releases/download/v2.1.2/borders-2.1.2-x86_64-macos.gz"
+    sha256 "afb16e45900058c4f732c83a864a06b6b5b4820d41dba0db90a6e92d983e5701"
   end
 
   head "https://github.com/wiggly-sheets/JankyBorders"
