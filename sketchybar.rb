@@ -16,11 +16,11 @@ class Sketchybar < Formula
   homepage "https://github.com/wiggly-sheets/SketchyBar"
 
   if Hardware::CPU.arm?
-    url "https://github.com/wiggly-sheets/SketchyBar/releases/download/v2.31.0/sketchybar-2.31.0-arm64-macos.gz"
-    sha256 "1a4291d8d7f6a39d9f4aaedd6b91b5099307646e579e40b480661fbc18ce93cf"
+    url "https://github.com/wiggly-sheets/SketchyBar/releases/download/v2.31.1/sketchybar-2.31.1-arm64-macos.gz"
+    sha256 "c29183023edc8ab17b291349ffd0680ab3bb669d8382273ada2a81be820cd6cf"
   else
-    url "https://github.com/wiggly-sheets/SketchyBar/releases/download/v2.31.0/sketchybar-2.31.0-x86_64-macos.gz"
-    sha256 "0610fe0a6da392333626de7df744c5b2d6789c928cbbbac552b5e2b4d9ef26cf"
+    url "https://github.com/wiggly-sheets/SketchyBar/releases/download/v2.31.1/sketchybar-2.31.1-x86_64-macos.gz"
+    sha256 "56f355df3e20163c8c86288745d73cf33eb5195db1008bcd028705246581c8de"
   end
 
   head "https://github.com/wiggly-sheets/SketchyBar.git", branch: "master"
