@@ -34,6 +34,13 @@ class Sketchybar < Formula
     chmod 0555, bin/"sketchybar"
   end
 
+  # brew services start sketchybar runs the bar as a login agent.
+  service do
+    run [opt_bin/"sketchybar"]
+    keep_alive true
+    process_type :interactive
+  end
+
   test do
     assert_match "sketchybar-v", shell_output("#{bin}/sketchybar --version")
   end
