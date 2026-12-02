@@ -29,7 +29,9 @@ class SketchybarFork < Formula
 
   depends_on macos: :big_sur
 
-  conflicts_with formula: "sketchybar"
+  # Homebrew dropped the "formula:" keyword; this form resolves the upstream
+  # formula from any tap and warns only when it is actually linked.
+  conflicts_with "sketchybar"
 
   def install
     # The gzip header carries no mode, so the staged file arrives as 0644.
