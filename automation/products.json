@@ -213,10 +213,10 @@
       "sidecar": "checksums.txt"
     },
     {
-      "name": "sketchybar-fork",
+      "name": "sketchybar",
       "repo": "wiggly-sheets/SketchyBar",
-      "template": "automation/templates/sketchybar-fork.rb.tmpl",
-      "target": "sketchybar-fork.rb",
+      "template": "automation/templates/sketchybar.rb.tmpl",
+      "target": "sketchybar.rb",
       "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {

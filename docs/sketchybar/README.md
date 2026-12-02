@@ -1,22 +1,24 @@
-# sketchybar-fork
+# sketchybar
 
-sketchybar-fork ships as a formula in the `wiggly-sheets/homebrew-tap` tap, the one tap that holds every wiggly-sheets product.
+sketchybar ships as a formula in the `wiggly-sheets/homebrew-tap` tap, the one tap that holds every wiggly-sheets product.
 
 ## Install
 
 ```bash
 brew tap wiggly-sheets/homebrew-tap
 brew trust wiggly-sheets/homebrew-tap
-brew install sketchybar-fork
+brew install wiggly-sheets/homebrew-tap/sketchybar
 ```
 
-The formula installs the binary as `sketchybar`. The upstream formula owns that name, so this formula is called `sketchybar-fork` and declares a conflict. If the upstream formula is installed and linked, Homebrew stops and asks you to remove it first:
+The formula is named `sketchybar`, the same name the `felixkratz/formulae` tap uses. Homebrew keeps one install per name, so remove the upstream formula first if you have it:
 
 ```bash
 brew uninstall --formula sketchybar
 ```
 
-## What is sketchybar-fork?
+Always use the fully qualified name for install and upgrade. A bare `brew install sketchybar` resolves to whichever tap Homebrew prefers, which is often the upstream one.
+
+## What is sketchybar?
 
 A status bar for macOS that replaces the system menu bar with one you define in a shell script. This build is the wiggly-sheets fork of SketchyBar. It tracks upstream and adds ring items, item badges, SF Symbols, image rotation, typographical width, popup grids, better menu bar item handling, and lower CPU use.
 
@@ -28,7 +30,7 @@ A status bar for macOS that replaces the system menu bar with one you define in 
 
 ## How the tap stays current
 
-The tap renders this formula from its own template, `automation/templates/sketchybar-fork.rb.tmpl`, and follows the latest stable release of the upstream repository. A new upstream release reaches the tap without any manual step.
+The tap renders this formula from its own template, `automation/templates/sketchybar.rb.tmpl`, and follows the latest stable release of the upstream repository. A new upstream release reaches the tap without any manual step.
 
 The rules for the tap live in `AGENTS.md`. The mechanics of the generator live in `automation/README.md`.
 
@@ -37,7 +39,7 @@ The rules for the tap live in `AGENTS.md`. The mechanics of the generator live i
 When a new version is released, upgrade the tool:
 
 ```bash
-brew upgrade sketchybar-fork
+brew upgrade wiggly-sheets/homebrew-tap/sketchybar
 ```
 
 Restart the bar to pick up the new build. Kill the running process and start it again, or reload it:
@@ -49,7 +51,7 @@ sketchybar --reload
 ## Uninstalling
 
 ```bash
-brew uninstall sketchybar-fork
+brew uninstall sketchybar
 ```
 
 ## Project
