@@ -10,7 +10,7 @@ brew trust wiggly-sheets/homebrew-tap
 brew install sketchybar-fork
 ```
 
-The formula installs the binary as `sketchybar`. It conflicts with the upstream `sketchybar` formula, so uninstall that one first if it is installed:
+The formula installs the binary as `sketchybar`. The upstream formula owns that name, so this formula is called `sketchybar-fork` and declares a conflict. If the upstream formula is installed and linked, Homebrew stops and asks you to remove it first:
 
 ```bash
 brew uninstall --formula sketchybar
