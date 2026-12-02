@@ -211,6 +211,24 @@
         }
       ],
       "sidecar": "checksums.txt"
+    },
+    {
+      "name": "sketchybar-fork",
+      "repo": "wiggly-sheets/SketchyBar",
+      "template": "automation/templates/sketchybar-fork.rb.tmpl",
+      "target": "sketchybar-fork.rb",
+      "version_placeholder": "VERSION_PLACEHOLDER",
+      "assets": [
+        {
+          "pattern": "sketchybar-{version}-arm64-macos.gz",
+          "placeholder": "SHA256_ARM_PLACEHOLDER"
+        },
+        {
+          "pattern": "sketchybar-{version}-x86_64-macos.gz",
+          "placeholder": "SHA256_INTEL_PLACEHOLDER"
+        }
+      ],
+      "sidecar": "checksums.txt"
     }
   ]
 }
