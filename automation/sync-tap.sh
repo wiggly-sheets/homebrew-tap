@@ -312,66 +312,66 @@ lint_rendered() {
 
   if ! (cd "${mirror}" && HOMEBREW_NO_AUTO_UPDATE=1 brew style --only-cops "${cops}" "${relative_path}") \
      >"${work_dir}/style.txt" 2>&1
-     then
-     printf '  brew style (%s): FAILED\n' "${cops}"
-     sed 's/^/    /' "${work_dir}/style.txt"
-     return 1
-     fi
-     printf '  brew style (%s): no offenses\n' "${cops}"
-     }
-     
-     product_name=""
-     product_repo=""
-     product_template=""
-     product_target=""
-     product_sidecar=""
-     product_version_placeholder=""
-     asset_patterns=()
-     asset_placeholders=()
-     
-     products_total=0
-     products_failed=0
-     products_changed=0
-     cross_checks_matched=0
-     changed_products=()
-     apply_targets=()
-     skipped_products=()
-     write_targets=()
-     
-     reset_product() {
-     product_name=""
-     product_repo=""
-     product_template=""
-     product_target=""
-     product_sidecar=""
-     product_version_placeholder=""
-     asset_patterns=()
-     asset_placeholders=()
-     }
-     
-     # sync_product resolves one product, checks the digests, renders the template
-     # and lints the result. It returns non zero when the product fails.
-     sync_product() {
-     local tag version pattern filename entry digest sidecar_filename sidecar_entry
-     local sidecar_path sidecar_digest rendered relative_path status index lint_cops
-     local pending_change=""
-     local -a digests=()
-     local -a substitutions=()
-     
-     printf '\nProduct: %s\n' "${product_name}"
-     printf '  Upstream repository: %s\n' "${product_repo}"
-     printf '  Template:            %s\n' "${product_template}"
-     printf '  Target:              %s\n' "${product_target}"
-     
-     if [[ -z "${product_repo}" ]] || [[ -z "${product_template}" ]] || [[ -z "${product_target}" ]] ||
+  then
+    printf '  brew style (%s): FAILED\n' "${cops}"
+    sed 's/^/    /' "${work_dir}/style.txt"
+    return 1
+  fi
+  printf '  brew style (%s): no offenses\n' "${cops}"
+}
+
+product_name=""
+product_repo=""
+product_template=""
+product_target=""
+product_sidecar=""
+product_version_placeholder=""
+asset_patterns=()
+asset_placeholders=()
+
+products_total=0
+products_failed=0
+products_changed=0
+cross_checks_matched=0
+changed_products=()
+apply_targets=()
+skipped_products=()
+write_targets=()
+
+reset_product() {
+  product_name=""
+  product_repo=""
+  product_template=""
+  product_target=""
+  product_sidecar=""
+  product_version_placeholder=""
+  asset_patterns=()
+  asset_placeholders=()
+}
+
+# sync_product resolves one product, checks the digests, renders the template
+# and lints the result. It returns non zero when the product fails.
+sync_product() {
+  local tag version pattern filename entry digest sidecar_filename sidecar_entry
+  local sidecar_path sidecar_digest rendered relative_path status index lint_cops
+  local pending_change=""
+  local -a digests=()
+  local -a substitutions=()
+
+  printf '\nProduct: %s\n' "${product_name}"
+  printf '  Upstream repository: %s\n' "${product_repo}"
+  printf '  Template:            %s\n' "${product_template}"
+  printf '  Target:              %s\n' "${product_target}"
+
+  if [[ -z "${product_repo}" ]] || [[ -z "${product_template}" ]] || [[ -z "${product_target}" ]] ||
      [[ -z "${product_sidecar}" ]] || [[ -z "${product_version_placeholder}" ]] ||
      [[ "${#asset_patterns[@]}" -eq 0 ]]
-     then
-     printf '  Result: FAILED, the entry in %s is incomplete.\n' "${products_file}"
-     return 1
-     fi
-     
-     if [[ ! -f "${product_template}" ]]
+  then
+    printf '  Result: FAILED, the entry in %s is incomplete.\n' "${products_file}"
+    return 1
+  fi
+
+  if [[ ! -f "${product_template}" ]]
   then
     printf '  Result: FAILED, the template %s does not exist.\n' "${product_template}"
     return 1
@@ -395,18 +395,19 @@ lint_rendered() {
   local assets_file="${work_dir}/assets-${product_name}.tsv"
   if ! gh_api "repos/${product_repo}/releases/latest" \
      '.assets[] | [.name, .digest, (.id | tostring)] | @tsv' >"${assets_file}"
-     then
-     printf '  Result: FAILED, the release assets could not be read.\n'
-     return 1
-     fi
-     
-     status="ok"
-     for index in "${!asset_patterns[@]}"; do
-     pattern="${asset_patterns[${index}]}"
-     filename="${pattern//\{version\}/${version}}"
-     entry="$(find_asset "${assets_file}" "${filename}")"
-     if [[ -z "${entry}" ]]
   then
+    printf '  Result: FAILED, the release assets could not be read.\n'
+    return 1
+  fi
+
+  status="ok"
+  for index in "${!asset_patterns[@]}"
+  do
+    pattern="${asset_patterns[${index}]}"
+    filename="${pattern//\{version\}/${version}}"
+    entry="$(find_asset "${assets_file}" "${filename}")"
+    if [[ -z "${entry}" ]]
+    then
       printf '  Asset %s: FAILED, the release does not contain this file.\n' "${filename}"
       digests+=("")
       status="failed"
@@ -559,16 +560,16 @@ lint_rendered() {
   then
     if diff -u --label "${product_target} (current tap file)" --label "${product_target} (rendered)" \
        "${repo_root}/${product_target}" "${rendered}" >"${work_dir}/diff.txt" 2>&1
-       then
-       printf '  Rendered file: identical to the tap file\n'
-       else
-       # The marker line is the only difference the generator is allowed to
-       # fix on its own. Any other difference in the body means that the tap
-       # file was edited by hand or that the template is stale.
-       strip_marker "${rendered}" >"${work_dir}/rendered-body.txt"
-       strip_marker "${repo_root}/${product_target}" >"${work_dir}/tap-body.txt"
-       if diff -u "${work_dir}/tap-body.txt" "${work_dir}/rendered-body.txt" >/dev/null 2>&1
     then
+      printf '  Rendered file: identical to the tap file\n'
+    else
+      # The marker line is the only difference the generator is allowed to
+      # fix on its own. Any other difference in the body means that the tap
+      # file was edited by hand or that the template is stale.
+      strip_marker "${rendered}" >"${work_dir}/rendered-body.txt"
+      strip_marker "${repo_root}/${product_target}" >"${work_dir}/tap-body.txt"
+      if diff -u "${work_dir}/tap-body.txt" "${work_dir}/rendered-body.txt" >/dev/null 2>&1
+      then
         printf '  Rendered file: differs from the tap only by the generated marker\n'
         if has_marker_line "${repo_root}/${product_target}"
         then
