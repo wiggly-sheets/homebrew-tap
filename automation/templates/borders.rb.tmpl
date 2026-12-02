@@ -25,6 +25,13 @@ class Borders < Formula
 
   depends_on macos: :sonoma
 
+  service do
+    run [opt_bin/"borders"]
+    keep_alive true
+    log_path var/"log/borders.log"
+    error_log_path var/"log/borders.log"
+  end
+
   def install
     # Releases up to 2.0.1 stored their original name in the gzip header, so
     # Homebrew's gunzip -N restores "borders" instead of the asset name.
