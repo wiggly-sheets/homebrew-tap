@@ -21,12 +21,14 @@ status=0
 work_dir="$(mktemp -d)"
 trap 'rm -rf "${work_dir}"' EXIT
 
-fail() {
+fail()
+{
   printf 'FAIL: %s\n' "$*" >&2
   exit 1
 }
 
-expect_status() {
+expect_status()
+{
   local expected="$1"
   if [[ "${status}" -ne "${expected}" ]]
   then
@@ -34,7 +36,8 @@ expect_status() {
   fi
 }
 
-expect_line() {
+expect_line()
+{
   local text="$1"
   local report="$2"
   if ! grep -qF -- "${text}" "${report}"
@@ -45,7 +48,8 @@ expect_line() {
 
 # fixture_repo writes a tap with one product, a template, the release data in
 # fixture/ and the stubs in bin/.
-fixture_repo() {
+fixture_repo()
+{
   local repo="$1"
   local api_digest="$2"
   local sidecar_digest="$3"
@@ -112,7 +116,8 @@ GH
   chmod +x "${repo}/bin/gh" "${repo}/bin/brew"
 }
 
-run_generator() {
+run_generator()
+{
   local repo="$1"
   status=0
   (
@@ -124,7 +129,8 @@ run_generator() {
 # write_cask writes the tap file that the generator renders, with the given
 # description line, version and digest. A description that differs from the
 # template is a hand edit.
-write_cask() {
+write_cask()
+{
   local repo="$1"
   local description="$2"
   local version="$3"

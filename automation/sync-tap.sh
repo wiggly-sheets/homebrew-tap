@@ -23,7 +23,8 @@ program_name="${0##*/}"
 mode="dry-run"
 product_filter=""
 
-usage() {
+usage()
+{
   cat <<EOF
 Usage: ${program_name} [--dry-run | --apply] [--product <name>]
 
@@ -114,7 +115,8 @@ done
 # the records the shell reads. The records are one per line and the fields are
 # separated by a pipe. A product is six records, one per field, followed by one
 # record per asset and an empty line that ends the product.
-parse_products() {
+parse_products()
+{
   python3 - "$1" <<'PYTHON'
 import json
 import sys
@@ -145,7 +147,7 @@ products_input="${products_records}"
 if [[ -n "${product_filter}" ]]
 then
   known_products="$(awk -F'|' '$1 == "name" { print $2 }' "${products_records}")"
-  if ! printf '%s\n' "${known_products}" | grep -Fxq "${product_filter}"
+  if ! grep -Fxq "${product_filter}" <<<"${known_products}"
   then
     printf 'ERROR: %s is not a product in %s.\n' "${product_filter}" "${products_file}" >&2
     printf 'Known products:\n' >&2
@@ -161,7 +163,8 @@ fi
 
 # gh_api calls the GitHub API and prints the result of a jq filter. The call is
 # retried a few times because the network is not always reliable.
-gh_api() {
+gh_api()
+{
   local endpoint="$1"
   local filter="$2"
   local attempt
@@ -183,7 +186,8 @@ gh_api() {
 }
 
 # gh_download saves a release asset in a local file.
-gh_download() {
+gh_download()
+{
   local endpoint="$1"
   local destination="$2"
   local attempt
@@ -206,7 +210,8 @@ gh_download() {
 
 # find_asset prints the digest and the id of the release asset with the given
 # name. The assets file holds one tab separated line per asset.
-find_asset() {
+find_asset()
+{
   awk -F '\t' -v wanted="$2" '$1 == wanted { print $2 "\t" $3; exit }' "$1"
 }
 
@@ -218,7 +223,8 @@ find_asset() {
 # starts with "if" would look like the start of a shell condition to the
 # formatter of Homebrew, and the formatter would rewrite the rest of the
 # script.
-sidecar_digest_for() {
+sidecar_digest_for()
+{
   awk -v wanted="$2" '
     NF == 0 { next }
     {
@@ -232,13 +238,15 @@ sidecar_digest_for() {
 
 # escape_replacement makes a value safe to use as the replacement of a sed
 # expression.
-escape_replacement() {
+escape_replacement()
+{
   printf '%s' "$1" | sed -e 's/[\\&|]/\\&/g'
 }
 
 # render_template writes the template to the output file, replacing every
 # placeholder with its value. The arguments are placeholder and value pairs.
-render_template() {
+render_template()
+{
   local template="$1"
   local output="$2"
   shift 2
@@ -258,7 +266,8 @@ render_template() {
 # rendered cask must not freeze its strings, so the comment and the empty line
 # are removed before the template is rendered. The RuboCop directives in the
 # template belong to the template alone and never reach the tap.
-strip_template_preamble() {
+strip_template_preamble()
+{
   sed -e '/^# frozen_string_literal: true$/d' -e '/^[[:space:]]*# rubocop:/d' -e '/./,$!d' "$1"
 }
 
@@ -273,7 +282,8 @@ legacy_marker_prefix="# The tap's "
 older_marker_prefix="# This is the tap's "
 
 # has_marker_line reports whether the file starts with a marker line.
-has_marker_line() {
+has_marker_line()
+{
   local first_line=""
   read -r first_line <"$1" || true
   case "${first_line}" in
@@ -285,7 +295,8 @@ has_marker_line() {
 
 # strip_marker prints the file without its marker line. A file without a marker
 # line is printed as it is.
-strip_marker() {
+strip_marker()
+{
   if has_marker_line "$1"
   then
     tail -n +2 "$1"
@@ -297,7 +308,8 @@ strip_marker() {
 # lint_rendered checks the rendered file. The Ruby syntax check comes first and
 # the Homebrew style check runs on the file at its final path inside the copy
 # of the tap, so that the cops see the same layout they would see in the tap.
-lint_rendered() {
+lint_rendered()
+{
   local relative_path="$1"
   local cops="$2"
   local staged="${mirror}/${relative_path}"
@@ -311,7 +323,7 @@ lint_rendered() {
   printf '  Ruby syntax: ok\n'
 
   if ! (cd "${mirror}" && HOMEBREW_NO_AUTO_UPDATE=1 brew style --only-cops "${cops}" "${relative_path}") \
-     >"${work_dir}/style.txt" 2>&1
+    >"${work_dir}/style.txt" 2>&1
   then
     printf '  brew style (%s): FAILED\n' "${cops}"
     sed 's/^/    /' "${work_dir}/style.txt"
@@ -338,7 +350,8 @@ apply_targets=()
 skipped_products=()
 write_targets=()
 
-reset_product() {
+reset_product()
+{
   product_name=""
   product_repo=""
   product_template=""
@@ -351,7 +364,8 @@ reset_product() {
 
 # sync_product resolves one product, checks the digests, renders the template
 # and lints the result. It returns non zero when the product fails.
-sync_product() {
+sync_product()
+{
   local tag version pattern filename entry digest sidecar_filename sidecar_entry
   local sidecar_path sidecar_digest rendered relative_path status index lint_cops
   local pending_change=""
@@ -364,8 +378,8 @@ sync_product() {
   printf '  Target:              %s\n' "${product_target}"
 
   if [[ -z "${product_repo}" ]] || [[ -z "${product_template}" ]] || [[ -z "${product_target}" ]] ||
-     [[ -z "${product_sidecar}" ]] || [[ -z "${product_version_placeholder}" ]] ||
-     [[ "${#asset_patterns[@]}" -eq 0 ]]
+    [[ -z "${product_sidecar}" ]] || [[ -z "${product_version_placeholder}" ]] ||
+    [[ "${#asset_patterns[@]}" -eq 0 ]]
   then
     printf '  Result: FAILED, the entry in %s is incomplete.\n' "${products_file}"
     return 1
@@ -377,7 +391,7 @@ sync_product() {
     return 1
   fi
 
-  if ! printf '%s' "${product_version_placeholder}" | grep -Eq '^[A-Za-z0-9_]+$'
+  if ! grep -Eq '^[A-Za-z0-9_]+$' <<<"${product_version_placeholder}"
   then
     printf '  Result: FAILED, the version placeholder must be a plain token.\n'
     return 1
@@ -394,7 +408,7 @@ sync_product() {
 
   local assets_file="${work_dir}/assets-${product_name}.tsv"
   if ! gh_api "repos/${product_repo}/releases/latest" \
-     '.assets[] | [.name, .digest, (.id | tostring)] | @tsv' >"${assets_file}"
+    '.assets[] | [.name, .digest, (.id | tostring)] | @tsv' >"${assets_file}"
   then
     printf '  Result: FAILED, the release assets could not be read.\n'
     return 1
@@ -415,7 +429,7 @@ sync_product() {
     fi
     digest="${entry%%$'\t'*}"
     digest="${digest#sha256:}"
-    if ! printf '%s' "${digest}" | grep -Eq '^[0-9a-f]{64}$'
+    if ! grep -Eq '^[0-9a-f]{64}$' <<<"${digest}"
     then
       printf '  Asset %s: FAILED, GitHub reports no sha256 digest for it.\n' "${filename}"
       digests+=("")
@@ -481,7 +495,7 @@ sync_product() {
   fi
   for index in "${!asset_placeholders[@]}"
   do
-    if ! printf '%s' "${asset_placeholders[${index}]}" | grep -Eq '^[A-Za-z0-9_]+$'
+    if ! grep -Eq '^[A-Za-z0-9_]+$' <<<"${asset_placeholders[${index}]}"
     then
       printf '  Result: FAILED, a placeholder must be a plain token.\n'
       return 1
@@ -559,7 +573,7 @@ sync_product() {
   if [[ -f "${repo_root}/${product_target}" ]]
   then
     if diff -u --label "${product_target} (current tap file)" --label "${product_target} (rendered)" \
-       "${repo_root}/${product_target}" "${rendered}" >"${work_dir}/diff.txt" 2>&1
+      "${repo_root}/${product_target}" "${rendered}" >"${work_dir}/diff.txt" 2>&1
     then
       printf '  Rendered file: identical to the tap file\n'
     else
@@ -787,7 +801,8 @@ done
 
 # The script may only write the configured targets. Anything else that changed
 # in the working tree aborts the run.
-is_allowed_target() {
+is_allowed_target()
+{
   local candidate="$1"
   local allowed
   for allowed in "${apply_targets[@]}"
