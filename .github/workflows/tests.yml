@@ -28,6 +28,7 @@ jobs:
           - os: ubuntu-latest
             container: ghcr.io/homebrew/brew:main
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
     container: ${{ matrix.container }}
     permissions:
       actions: read
@@ -72,7 +73,23 @@ jobs:
   # instead of the test-bot matrix.
   generator-test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      # The version is pinned so that a new rule of ruff never turns the job
+      # red on a commit that changed nothing.
+      - name: Lint the generator
+        run: |
+          python3 -m venv "${RUNNER_TEMP}/lint"
+          "${RUNNER_TEMP}/lint/bin/pip" install --quiet "ruff==0.17.6"
+          "${RUNNER_TEMP}/lint/bin/ruff" check automation/sync_tap.py
 
       - run: automation/tests/sync-tap.test.sh

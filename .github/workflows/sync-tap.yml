@@ -1,4 +1,4 @@
-# This job syncs the casks and the formula of the tap with the latest upstream
+# This job syncs the casks and formulae of the tap with the latest upstream
 # releases once a day. The generator refuses to write when the published
 # checksum sidecar disagrees with the digest GitHub reports, so a release with
 # a bad checksum never reaches the tap.
@@ -26,12 +26,13 @@ jobs:
       - name: Check out the tap
         uses: actions/checkout@v5
         with:
+          ref: main
           fetch-depth: 0
 
-      - name: Set the commit identity
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
 
       - name: Sync the tap with the upstream releases
         env:
