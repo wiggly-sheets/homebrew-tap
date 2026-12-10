@@ -1,0 +1,8 @@
+# Lint settings for the tap's generator, used by the CI job in
+# .github/workflows/tests.yml. Homebrew's lint does not read Python.
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]

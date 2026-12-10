@@ -3,9 +3,9 @@
     {
       "name": "fluor",
       "repo": "wiggly-sheets/fluor",
+      "kind": "cask",
       "template": "automation/templates/fluor.rb",
       "target": "Casks/fluor.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "Fluor-{version}-arm64.dmg",
@@ -15,15 +15,14 @@
           "pattern": "Fluor-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "sketchybar-studio",
       "repo": "wiggly-sheets/SketchyBar-Studio",
+      "kind": "cask",
       "template": "automation/templates/sketchybar-studio.rb",
       "target": "Casks/sketchybar-studio.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "SketchyBarStudio-{version}-arm64.dmg",
@@ -33,15 +32,14 @@
           "pattern": "SketchyBarStudio-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "spacemap",
       "repo": "wiggly-sheets/Spacemap",
+      "kind": "cask",
       "template": "automation/templates/spacemap.rb",
       "target": "Casks/spacemap.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "spacemap-{version}-arm64.dmg",
@@ -51,15 +49,14 @@
           "pattern": "spacemap-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "spacesrenamer",
       "repo": "wiggly-sheets/spaces-renamer",
+      "kind": "cask",
       "template": "automation/templates/spacesrenamer.rb",
       "target": "Casks/spacesrenamer.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "SpacesRenamer-v{version}.dmg",
@@ -71,9 +68,9 @@
     {
       "name": "swiftdefaults",
       "repo": "wiggly-sheets/swiftdefaults",
+      "kind": "cask",
       "template": "automation/templates/swiftdefaults.rb",
       "target": "Casks/swiftdefaults.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "SwiftDefaults-{version}-arm64.dmg",
@@ -83,15 +80,14 @@
           "pattern": "SwiftDefaults-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "wallpaper-selector",
       "repo": "wiggly-sheets/wallpaper-selector",
+      "kind": "cask",
       "template": "automation/templates/wallpaper-selector.rb",
       "target": "Casks/wallpaper-selector.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "WallpaperSelector-{version}-arm64.dmg",
@@ -101,15 +97,14 @@
           "pattern": "WallpaperSelector-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "tfm",
       "repo": "wiggly-sheets/tfm-tui-mac",
+      "kind": "formula",
       "template": "automation/templates/tfm.rb.tmpl",
       "target": "tfm.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "tfm-{version}-arm64-macos.gz",
@@ -119,15 +114,14 @@
           "pattern": "tfm-{version}-x86_64-macos.gz",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "menutitle",
       "repo": "wiggly-sheets/menutitle",
+      "kind": "cask",
       "template": "automation/templates/menutitle.rb",
       "target": "Casks/menutitle.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "MenuTitle-{version}-arm64.dmg",
@@ -137,15 +131,14 @@
           "pattern": "MenuTitle-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "air-battery",
       "repo": "wiggly-sheets/Air-Battery",
+      "kind": "cask",
       "template": "automation/templates/air-battery.rb",
       "target": "Casks/air-battery.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "AirBattery-{version}-arm64.dmg",
@@ -155,15 +148,14 @@
           "pattern": "AirBattery-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "leader-key",
       "repo": "wiggly-sheets/LeaderKey",
+      "kind": "cask",
       "template": "automation/templates/leader-key.rb",
       "target": "Casks/leader-key.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "LeaderKey-{version}-arm64.dmg",
@@ -173,15 +165,14 @@
           "pattern": "LeaderKey-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "kbpulse",
       "repo": "wiggly-sheets/KBPulse",
+      "kind": "cask",
       "template": "automation/templates/kbpulse.rb",
       "target": "Casks/kbpulse.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "KBPulse-{version}-arm64.dmg",
@@ -191,15 +182,14 @@
           "pattern": "KBPulse-{version}-x86_64.dmg",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "borders",
       "repo": "wiggly-sheets/JankyBorders",
+      "kind": "formula",
       "template": "automation/templates/borders.rb.tmpl",
       "target": "borders.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "borders-{version}-arm64-macos.gz",
@@ -209,15 +199,14 @@
           "pattern": "borders-{version}-x86_64-macos.gz",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     },
     {
       "name": "sketchybar",
       "repo": "wiggly-sheets/SketchyBar",
+      "kind": "formula",
       "template": "automation/templates/sketchybar.rb.tmpl",
       "target": "sketchybar.rb",
-      "version_placeholder": "VERSION_PLACEHOLDER",
       "assets": [
         {
           "pattern": "sketchybar-{version}-arm64-macos.gz",
@@ -227,8 +216,7 @@
           "pattern": "sketchybar-{version}-x86_64-macos.gz",
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
-      ],
-      "sidecar": "checksums.txt"
+      ]
     }
   ]
 }

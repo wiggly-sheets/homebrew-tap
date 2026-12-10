@@ -2,11 +2,13 @@
 
 ## What this repository is
 
-This repository is the one Homebrew tap for every wiggly-sheets product. It is the tap `wiggly-sheets/homebrew-tap`, and it holds ten casks under `Casks/` and one formula, `tfm.rb`, at the root of the repository.
+This repository is the one Homebrew tap for every wiggly-sheets product. It is the tap `wiggly-sheets/homebrew-tap`, and it holds ten casks under `Casks/` and three formulae, `tfm.rb`, `borders.rb` and `sketchybar.rb`, at the root of the repository.
 
-Every cask and every formula in the tap is generated output. The source of truth is the template of the product, `automation/templates/<product>.rb` for a cask and `automation/templates/<product>.rb.tmpl` for a formula, together with the entry of the product in `automation/products.json`. The generator that turns the two into a tap file is `automation/sync-tap.sh`.
+Every cask and every formula in the tap is generated output. The source of truth is the template of the product, `automation/templates/<product>.rb` for a cask and `automation/templates/<product>.rb.tmpl` for a formula, together with the entry of the product in `automation/products.json`. The generator that turns the two into a tap file is `automation/sync-tap.sh`, a small wrapper around `automation/sync_tap.py`.
 
 Never hand edit a file under `Casks/` and never hand edit the formula at the root. Edit the template and let the generator write the tap file. A hand edit does not survive a run of the generator. The generator compares the body of the tap file with the new render. When those differ, it re-renders the template with the version and digests already in the tap file. A match means the tap file is the generated output of the previous release, and the new release updates it. When neither body matches, the generator skips that product and leaves its file alone. The other products still sync and the daily job turns red. The skipped product keeps the version it has in the tap until someone fixes the hand edit. The run fails on purpose, so that a hand edit is never overwritten silently.
+
+A generated file starts with one marker line, `# Generated from <template>. Edit the template, not this file.` The generator recognises a marker line by its prefix: the first line must start with `# Generated from `. The rest of the file must still match a render byte for byte, the current render or a re-render with the version and digests the tap file already holds, or the product is skipped as a hand edit and the run fails.
 
 A generated file that is missing from the tap is not a hand edit. It means that the file has to be written, and the next run writes it from the template. That is the way a change of a template reaches the tap: change the template, delete the generated file in the same commit, and let the next run of the daily job write the file again. The version and the digest come from the upstream release, so nothing is lost when the file is deleted.
 
@@ -41,7 +43,7 @@ To start the job by hand, open the Actions tab of the repository, choose the wor
 
 1. Publish the first release of the product upstream. It needs the asset and the checksum file, in the shape described above.
 2. Write the template in `automation/templates/<product>.rb` for a cask and in `automation/templates/<product>.rb.tmpl` for a formula. Follow the shape of an existing template: the marker line that names the template and the placeholders that the generator replaces. A cask template also starts with the frozen string literal comment and an empty line, because the lint of the tap parses it; a formula template carries neither, because a `.rb` formula template would be parsed as a second copy of the formula.
-3. Add the entry of the product in `automation/products.json`. The entry names the upstream repository, the template, the path that the rendered file takes in the tap, the version placeholder, one pattern and one placeholder per asset, and the checksum file.
+3. Add the entry of the product in `automation/products.json`. The entry names the upstream repository, the kind (`cask` or `formula`), the template, the path that the rendered file takes in the tap, and one pattern and one placeholder per asset. The version placeholder defaults to `VERSION_PLACEHOLDER` and the checksum file to `checksums.txt`; set `version_placeholder` or `sidecar` only when a product differs.
 4. Run the generator in dry run mode and read the report: `automation/sync-tap.sh --dry-run --product <product>`. The report says whether the release resolved, whether the digests agreed and whether the rendered file passes the lint. It writes nothing to the repository.
 5. Commit the template and the configuration. Do not commit a rendered cask, because the generator writes that file.
 6. Let the next run of the job write the cask. Start the job by hand from the Actions tab when you do not want to wait for the schedule.
@@ -64,14 +66,16 @@ Keep to these rules in the template of a new product.
 
 Run the generator in dry run mode. `automation/sync-tap.sh --dry-run` resolves every product, cross-checks the digests, renders the templates and lints the result in a temporary copy of the tap, and it writes nothing. It ends with a non-zero exit code when a product fails, because a failed product is skipped and the failure has to stay visible. The report names the skipped product and the reason. A product whose tap file is missing is not a failure: the report says that the tap file is missing and that it will be created, and the product counts as changed. A product whose tap file is in the tap is updated when its body matches the new render or a re-render with the tap's existing version and digests. Any other body is skipped, the run ends with a non-zero exit code, and the file keeps the content it has. Add `--product <product>` to look at a single product. Do not run `--apply` by hand: that mode writes the files, commits them and pushes to `main`, and the daily job owns that.
 
+The generator validates the whole configuration before it calls GitHub: a malformed entry, a `kind` that is not `cask` or `formula`, a duplicate name or target, a relative target that leaves the tap, an overlapping placeholder or a missing template ends the run with exit code 2 and a message on stderr. An apply run also refuses to write anything when the working tree already holds a change to a tracked file, so a commit never mixes the generator's work with another change.
+
 A change of a template only reaches the tap when the generated file is deleted, so delete the file of that product in the same commit as the change of the template, and read the report of the next run to see that the file will be created.
 
 Run the lint the way the CI runs it. A lint outside the Library directory of Homebrew reports findings that the CI does not report, so put the committed files into a scratch tap first:
 
 ```
-mkdir -p /opt/homebrew/Library/Taps/zzscratch/homebrew-tap
-git archive HEAD | tar -x -C /opt/homebrew/Library/Taps/zzscratch/homebrew-tap
-cd /opt/homebrew/Library/Taps/zzscratch/homebrew-tap
+mkdir -p $(brew --prefix)/Library/Taps/zzscratch/homebrew-tap
+git archive HEAD | tar -x -C $(brew --prefix)/Library/Taps/zzscratch/homebrew-tap
+cd $(brew --prefix)/Library/Taps/zzscratch/homebrew-tap
 git init
 brew style zzscratch/tap
 ```
@@ -80,15 +84,15 @@ The scratch tap must hold the committed files, because the CI checks out the com
 
 Remove the scratch directory when you are done with it.
 
-The CI of the tap lints the whole repository, so a new shell script and a new template have to satisfy the style rules of Homebrew as well. `brew test-bot --only-tap-syntax` runs `brew style` over the tap, and that covers RuboCop for the Ruby files, ShellCheck and shfmt for the shell script, and actionlint for the workflow files.
+The CI of the tap lints the whole repository, so a new shell script and a new template have to satisfy the style rules of Homebrew as well. `brew test-bot --only-tap-syntax` runs `brew style` over the tap, and that covers RuboCop for the Ruby files, ShellCheck and shfmt for the shell scripts, and actionlint for the workflow files. The generator-test job in `.github/workflows/tests.yml` runs `ruff check` over `automation/sync_tap.py`; the settings live in `pyproject.toml`.
 
 ## The paths that matter
 
 - `Casks/` holds the generated cask files. Never edit them.
-- `tfm.rb` is the generated formula at the root of the repository. Never edit it.
+- `tfm.rb`, `borders.rb` and `sketchybar.rb` are the generated formulae at the root of the repository. Never edit them.
 - `automation/templates/` holds the templates, one per product. Edit these.
 - `automation/products.json` holds the configuration: the upstream repository, the release assets, the checksum file and the target path of every product.
-- `automation/sync-tap.sh` is the generator.
+- `automation/sync-tap.sh` is the generator entry point, a wrapper that runs `automation/sync_tap.py`.
 - `automation/README.md` explains the mechanics of the generator and of the lint.
 - `.github/workflows/sync-tap.yml` is the daily job.
 - `.github/workflows/tests.yml` holds the checks of the tap.

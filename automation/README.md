@@ -1,7 +1,7 @@
 # Tap automation
 
 This directory makes the tap the single source of truth for every cask and formula
-in it. The files under `Casks/` and the formula at the repository root are
+in it. The files under `Casks/` and the formulae at the repository root are
 generated output. Nobody edits them by hand: when a product changes, you edit its
 template, you delete the generated file, and the generator writes the new tap
 file.
@@ -9,18 +9,23 @@ file.
 There are three moving parts.
 
 `products.json` holds the per-product configuration. For each product it records
-the upstream GitHub repository, the release asset that carries the digest, and the
-path in the tap where the rendered file goes. It is the only place where the
-upstream repositories are named.
+the upstream GitHub repository, the kind of file it renders (`cask` or
+`formula`), the checksum sidecar of the release, one asset and one placeholder
+per architecture, and the path in the tap where the rendered file goes. The
+version placeholder defaults to `VERSION_PLACEHOLDER` and the sidecar to
+`checksums.txt`, so a product names them only when it differs. It is the only
+place where the upstream repositories are named.
 
 `templates/` holds the cask and formula sources, one file per product. The
 templates carry everything about a product that a human cares about: the
 description, the zap trash list, the macOS dependency, the app bundle name and
 the caveats.
 
-`sync-tap.sh` is the generator. It reads the configuration, resolves the latest
-release of each upstream repository, renders the templates and writes the result
-into the tap.
+`sync-tap.sh` is the entry point of the generator and `sync_tap.py` is the
+generator itself. The wrapper keeps one command for the daily job, the
+documentation and the tap's own automation. The generator reads the
+configuration, resolves the latest release of each upstream repository, renders
+the templates and writes the result into the tap.
 
 ## The generator contract
 
@@ -31,7 +36,14 @@ to the repository. This is the default mode.
 
 `automation/sync-tap.sh --apply` does the same checks, then writes the rendered
 files into the repository, commits, and pushes to `main` with a fast-forward
-only.
+only. It refuses to write anything when the working tree already holds a change
+to a tracked file, so the commit holds the work of the generator alone.
+
+A configuration that fails the validation is a bug in the tap, not in a release:
+the run ends with exit code 2 before the first call to GitHub. A release that is
+missing, a digest that disagrees with the sidecar and a render or lint that fails
+are per-product failures: that product is skipped and the run ends with exit
+code 1.
 
 A product that fails is skipped. The file of a skipped product is never written
 into the tap, and the other products sync as usual. The report names the
@@ -62,6 +74,13 @@ points them at the template, which is the file to edit. For the cask of fluor
 the marker reads:
 
     # Generated from automation/templates/fluor.rb. Edit the template, not this file.
+
+The generator recognises a marker line by its prefix: the first line must
+start with `# Generated from `. The rest of the file must still match a render
+byte for byte, the current render or a re-render with the version and digests
+the tap file already holds. A tap file whose body matches neither counts as a
+hand edit, and the remedy is to delete the tap file, so that the next run
+writes it again from the template.
 
 To change a cask or a formula, edit its template, delete the generated file from
 the tap and let the next run of the generator write the new text into the tap.
@@ -116,16 +135,22 @@ cask can break the cask DSL at runtime. The generator removes the comment and
 the empty line from the template before it renders it, so the file in the tap
 starts with the marker line and holds no frozen string literal comment.
 
-## The shell script and the lint
+## The generator and the lint
 
-The tap's CI runs ShellCheck and shfmt on `automation/sync-tap.sh`. The script
-is formatted the way Homebrew formats its own shell scripts: two spaces of
+The tap's CI runs ShellCheck and shfmt on the two shell files of the automation,
+`automation/sync-tap.sh` and `automation/tests/sync-tap.test.sh`. They are
+formatted the way Homebrew formats its own shell scripts: two spaces of
 indentation and `then` and `do` on a line of their own. The file
 `.shellcheckrc` in the root of the tap turns off the same three ShellCheck
-checks that Homebrew turns off for its own scripts. The generator calls its own
-functions in conditions on purpose, and ShellCheck reports that as a problem.
-The file makes a local ShellCheck run report the same findings as the run of
-the tap's CI.
+checks that Homebrew turns off for its own scripts. The file makes a local
+ShellCheck run report the same findings as the run of the tap's CI.
+
+`automation/sync_tap.py` is linted with `ruff`. The settings live in
+`pyproject.toml`, which select the pycodestyle, Pyflakes, warning and import
+rules at a line length of 120. The generator-test job in
+`.github/workflows/tests.yml` installs a pinned `ruff` and runs `ruff check`
+over the file, so a local `ruff check automation/sync_tap.py` with that version
+reports what the CI reports.
 
 ## Reproducing the lint locally
 
@@ -138,9 +163,9 @@ templates that the tap's CI does not report, so the two runs do not agree.
 Use a scratch tap under the Homebrew Library/Taps directory when the exact CI
 verdict matters:
 
-    mkdir -p /opt/homebrew/Library/Taps/zzscratch/homebrew-tap
-    cp -R . /opt/homebrew/Library/Taps/zzscratch/homebrew-tap
-    cd /opt/homebrew/Library/Taps/zzscratch/homebrew-tap
+    mkdir -p $(brew --prefix)/Library/Taps/zzscratch/homebrew-tap
+    git archive HEAD | tar -x -C $(brew --prefix)/Library/Taps/zzscratch/homebrew-tap
+    cd $(brew --prefix)/Library/Taps/zzscratch/homebrew-tap
     git init
     brew style zzscratch/tap
 
