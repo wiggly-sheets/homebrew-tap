@@ -23,12 +23,12 @@ Every product repository offers the targets below. A call of `make` without a ta
 | `run` | Builds the launchable artifact, installs it and launches it. | All |
 | `install` | Builds and copies the artifact into `$(HOME)/Applications`; tfm installs its binary with `install.sh`. | All |
 | `app` | Builds the application bundle of the product. | Every product with a bundle |
-| `app-arm` | Builds the application bundle for arm64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse |
-| `app-intel` | Builds the application bundle for x86_64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse |
+| `app-arm` | Builds the application bundle for arm64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse, AirBattery, SketchyBar Studio |
+| `app-intel` | Builds the application bundle for x86_64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse, AirBattery, SketchyBar Studio |
 | `app-universal` | Builds the application bundle for arm64 and x86_64. | fluor, spacemap, SketchyBar Studio |
 | `dmg` | Builds the disk image of the product. | Every product with a bundle |
-| `dmg-arm` | Builds the disk image for arm64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse |
-| `dmg-intel` | Builds the disk image for x86_64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse |
+| `dmg-arm` | Builds the disk image for arm64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse, AirBattery, SketchyBar Studio |
+| `dmg-intel` | Builds the disk image for x86_64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse, AirBattery, SketchyBar Studio |
 | `dmg-universal` | Builds the disk image for arm64 and x86_64. | fluor, spacemap, SketchyBar Studio |
 | `release-artifacts` | Builds every file that the release publishes and verifies its checksum. | All |
 | `release-notes VERSION=x.y.z` | Prints the changelog section of a version. | All |
@@ -77,6 +77,8 @@ Every product that can run on Intel ships both architectures as separate artifac
 | AirBattery | arm64, x86_64 | `app-arm`, `app-intel`, `dmg-arm`, `dmg-intel` | The release ships a disk image per architecture |
 | Spaces Renamer | arm64 | None | Apple silicon only: the injected hook is arm64e, so the app cannot run on Intel |
 | tfm | arm64, x86_64 | None | A command line tool without an application bundle; ships one archive per architecture and platform (macOS, Linux) |
+| borders | arm64, x86_64 | None | A command line tool without an application bundle; ships one archive per architecture (macOS) |
+| sketchybar | arm64, x86_64 | None | A command line tool without an application bundle; ships one archive per architecture (macOS) |
 
 ## The changelog
 
@@ -131,7 +133,7 @@ the workflow, not in the changelog.
 3. `make test` runs on every push and every pull request, and again inside the release workflow before the build. It checks the changelog shape first; a failing check or test blocks the release.
 4. Every release publishes a separate artifact for arm64 and for x86_64. The only exception is a product that cannot run on Intel: it publishes arm64 only, and its cask carries `depends_on arch: :arm64`.
 5. The release publishes the assets plus a checksum file that sits next to them. The checksum file holds one line per asset: the digest, two spaces, the bare file name.
-6. The name of the checksum file is the name of the asset with `.sha256` added. Some products use `checksums.txt` instead: fluor, spacemap, AirBattery, SketchyBar Studio, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse and tfm. The name is fixed per product, and the tap reads it from `automation/products.json`.
+6. The name of the checksum file is the name of the asset with `.sha256` added. Some products use `checksums.txt` instead: fluor, spacemap, AirBattery, SketchyBar Studio, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse, tfm, borders and sketchybar. The name is fixed per product, and the tap reads it from `automation/products.json`.
 7. The tag must sit on the default branch.
 8. The release notes come from the section of the project's own CHANGELOG for that version, extracted with `scripts/changelog.sh notes`. A stable version with no section, or with an empty section, fails the release. The workflow appends a `## Checksums` block generated from the sidecar.
 9. Signing is ad-hoc everywhere: identity `-`, no certificate, no team identifier, no notarization. Notarization is allowed only where a product already holds the secrets, and it never replaces the ad-hoc floor.
@@ -188,6 +190,8 @@ The authoritative list of the names per product lives in the tap, in `automation
 | AirBattery | `AirBattery-<version>-arm64.dmg` and `AirBattery-<version>-x86_64.dmg` | `checksums.txt` |
 | KBPulse | `KBPulse-<version>-arm64.dmg` and `KBPulse-<version>-x86_64.dmg` | `checksums.txt` |
 | tfm | `tfm-<version>-arm64-macos.gz`, `tfm-<version>-x86_64-macos.gz`, `tfm-<version>-arm64-linux.gz` and `tfm-<version>-x86_64-linux.gz` | `checksums.txt` |
+| borders | `borders-<version>-arm64-macos.gz` and `borders-<version>-x86_64-macos.gz` | `checksums.txt` |
+| sketchybar | `sketchybar-<version>-arm64-macos.gz` and `sketchybar-<version>-x86_64-macos.gz` | `checksums.txt` |
 
 A release that changes the name of an asset needs a change of the pattern in `automation/products.json` first. Otherwise the daily job reports that the release does not hold the file, and it leaves the file of the product in the tap alone.
 

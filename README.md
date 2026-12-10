@@ -18,11 +18,11 @@ Custom Homebrew tap for wiggly-sheets macOS utilities.
 | `menutitle` | cask | [![release](https://img.shields.io/github/v/release/wiggly-sheets/menutitle?sort=semver&label=release)](https://github.com/wiggly-sheets/menutitle/releases) | Show the focused window title in the menu bar |
 | `air-battery` | cask | [![release](https://img.shields.io/github/v/release/wiggly-sheets/Air-Battery?sort=semver&label=release)](https://github.com/wiggly-sheets/Air-Battery/releases) | Show battery levels of all devices in the menu bar, Dock and widgets |
 | `borders` | formula | [![release](https://img.shields.io/github/v/release/wiggly-sheets/JankyBorders?sort=semver&label=release)](https://github.com/wiggly-sheets/JankyBorders/releases) | Window borders for tiling window managers |
-| `sketchybar` | formula | [![release](https://img.shields.io/github/v/release/wiggly-sheets/SketchyBar?sort=semver&label=release)](https://github.com/wiggly-sheets/SketchyBar/releases) | Scriptable status bar, fork with rings and badges |
+| `sketchybar` | formula | [![release](https://img.shields.io/github/v/release/wiggly-sheets/SketchyBar?sort=semver&label=release)](https://github.com/wiggly-sheets/SketchyBar/releases) | Scriptable status bar replacement |
 
 ## Where the tap files come from
 
-Every cask and the formula in this tap are generated output. The tap renders them from the templates in `automation/templates/` and follows the latest stable release of each upstream repository, so a new release reaches the tap without a manual step.
+Every cask and formula in this tap is generated output. The tap renders them from the templates in `automation/templates/` and follows the latest stable release of each upstream repository, so a new release reaches the tap without a manual step.
 
 The rules for the tap live in [AGENTS.md](AGENTS.md). The mechanics of the generator live in [automation/README.md](automation/README.md). The contract that the upstream product repositories follow lives in [docs/release-contract.md](docs/release-contract.md).
 
@@ -38,6 +38,7 @@ brew trust wiggly-sheets/homebrew-tap
 Then install any cask or formula:
 
 ```bash
+brew install --cask kbpulse
 brew install --cask leader-key
 brew install --cask wallpaper-selector
 brew install --cask spacesrenamer
@@ -54,6 +55,7 @@ brew install wiggly-sheets/homebrew-tap/sketchybar
 
 ## Individual Product Docs
 
+- [kbpulse](docs/kbpulse/README.md)
 - [leader-key](docs/leader-key/README.md)
 - [wallpaper-selector](docs/wallpaper-selector/README.md)
 - [spacesrenamer](docs/spacesrenamer/README.md)
@@ -69,6 +71,7 @@ brew install wiggly-sheets/homebrew-tap/sketchybar
 
 ## Project Repositories
 
+- [KBPulse](https://github.com/wiggly-sheets/KBPulse)
 - [LeaderKey](https://github.com/wiggly-sheets/LeaderKey)
 - [wallpaper-selector](https://github.com/wiggly-sheets/wallpaper-selector)
 - [spaces-renamer](https://github.com/wiggly-sheets/spaces-renamer)
