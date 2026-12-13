@@ -2,7 +2,7 @@
 
 ## What this repository is
 
-This repository is the one Homebrew tap for every wiggly-sheets product. It is the tap `wiggly-sheets/homebrew-tap`, and it holds ten casks under `Casks/` and three formulae, `tfm.rb`, `borders.rb` and `sketchybar.rb`, at the root of the repository.
+This repository is the one Homebrew tap for every wiggly-sheets product. It is the tap `wiggly-sheets/homebrew-tap`, and it holds eleven casks under `Casks/` and three formulae, `tfm.rb`, `borders.rb` and `sketchybar.rb`, at the root of the repository.
 
 Every cask and every formula in the tap is generated output. The source of truth is the template of the product, `automation/templates/<product>.rb` for a cask and `automation/templates/<product>.rb.tmpl` for a formula, together with the entry of the product in `automation/products.json`. The generator that turns the two into a tap file is `automation/sync-tap.sh`, a small wrapper around `automation/sync_tap.py`.
 

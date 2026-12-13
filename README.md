@@ -17,6 +17,7 @@ Custom Homebrew tap for wiggly-sheets macOS utilities.
 | `tfm` | formula | [![release](https://img.shields.io/github/v/release/wiggly-sheets/tfm-tui-mac?sort=semver&label=release)](https://github.com/wiggly-sheets/tfm-tui-mac/releases) | Mouse-first terminal file manager |
 | `menutitle` | cask | [![release](https://img.shields.io/github/v/release/wiggly-sheets/menutitle?sort=semver&label=release)](https://github.com/wiggly-sheets/menutitle/releases) | Show the focused window title in the menu bar |
 | `air-battery` | cask | [![release](https://img.shields.io/github/v/release/wiggly-sheets/Air-Battery?sort=semver&label=release)](https://github.com/wiggly-sheets/Air-Battery/releases) | Show battery levels of all devices in the menu bar, Dock and widgets |
+| `weatherdock` | cask | [![release](https://img.shields.io/github/v/release/wiggly-sheets/WeatherDock?sort=semver&label=release)](https://github.com/wiggly-sheets/WeatherDock/releases) | Weather, charts, rain radar and air quality in the menu bar |
 | `borders` | formula | [![release](https://img.shields.io/github/v/release/wiggly-sheets/JankyBorders?sort=semver&label=release)](https://github.com/wiggly-sheets/JankyBorders/releases) | Window borders for tiling window managers |
 | `sketchybar` | formula | [![release](https://img.shields.io/github/v/release/wiggly-sheets/SketchyBar?sort=semver&label=release)](https://github.com/wiggly-sheets/SketchyBar/releases) | Scriptable status bar replacement |
 
@@ -48,6 +49,7 @@ brew install --cask fluor
 brew install --cask swiftdefaults
 brew install --cask menutitle
 brew install --cask air-battery
+brew install --cask weatherdock
 brew install tfm
 brew install borders
 brew install wiggly-sheets/homebrew-tap/sketchybar
@@ -66,6 +68,7 @@ brew install wiggly-sheets/homebrew-tap/sketchybar
 - [tfm-tui-mac](docs/tfm-tui-mac/README.md)
 - [menutitle](docs/menutitle/README.md)
 - [air-battery](docs/air-battery/README.md)
+- [weatherdock](docs/weatherdock/README.md)
 - [borders](docs/borders/README.md)
 - [sketchybar](docs/sketchybar/README.md)
 

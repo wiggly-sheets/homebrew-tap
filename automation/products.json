@@ -217,6 +217,23 @@
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
       ]
+    },
+    {
+      "name": "weatherdock",
+      "repo": "wiggly-sheets/WeatherDock",
+      "kind": "cask",
+      "template": "automation/templates/weatherdock.rb",
+      "target": "Casks/weatherdock.rb",
+      "assets": [
+        {
+          "pattern": "WeatherDock-{version}-arm64.dmg",
+          "placeholder": "SHA256_ARM_PLACEHOLDER"
+        },
+        {
+          "pattern": "WeatherDock-{version}-x86_64.dmg",
+          "placeholder": "SHA256_INTEL_PLACEHOLDER"
+        }
+      ]
     }
   ]
 }
