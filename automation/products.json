@@ -251,6 +251,23 @@
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
       ]
+    },
+    {
+      "name": "menubarplayer",
+      "repo": "wiggly-sheets/MenuBarPlayer",
+      "kind": "cask",
+      "template": "automation/templates/menubarplayer.rb",
+      "target": "Casks/menubarplayer.rb",
+      "assets": [
+        {
+          "pattern": "MenuBarPlayer-{version}-arm64.dmg",
+          "placeholder": "SHA256_ARM_PLACEHOLDER"
+        },
+        {
+          "pattern": "MenuBarPlayer-{version}-x86_64.dmg",
+          "placeholder": "SHA256_INTEL_PLACEHOLDER"
+        }
+      ]
     }
   ]
 }

@@ -20,6 +20,7 @@ Custom Homebrew tap for wiggly-sheets macOS utilities.
 | `weatherdock` | cask | [![release](https://img.shields.io/github/v/release/wiggly-sheets/WeatherDock?sort=semver&label=release)](https://github.com/wiggly-sheets/WeatherDock/releases) | Weather, charts, rain radar and air quality in the menu bar |
 | `borders` | formula | [![release](https://img.shields.io/github/v/release/wiggly-sheets/JankyBorders?sort=semver&label=release)](https://github.com/wiggly-sheets/JankyBorders/releases) | Window borders for tiling window managers |
 | `sketchybar` | formula | [![release](https://img.shields.io/github/v/release/wiggly-sheets/SketchyBar?sort=semver&label=release)](https://github.com/wiggly-sheets/SketchyBar/releases) | Scriptable status bar replacement |
+| `menubarplayer` | cask | [![release](https://img.shields.io/github/v/release/wiggly-sheets/MenuBarPlayer?sort=semver&label=release)](https://github.com/wiggly-sheets/MenuBarPlayer/releases) | Menu bar player for Spotify, Apple Music and MPD with a live spectrum visualizer |
 
 ## Where the tap files come from
 
@@ -50,6 +51,7 @@ brew install --cask swiftdefaults
 brew install --cask menutitle
 brew install --cask air-battery
 brew install --cask weatherdock
+brew install --cask menubarplayer
 brew install tfm
 brew install borders
 brew install wiggly-sheets/homebrew-tap/sketchybar
@@ -71,6 +73,7 @@ brew install wiggly-sheets/homebrew-tap/sketchybar
 - [weatherdock](docs/weatherdock/README.md)
 - [borders](docs/borders/README.md)
 - [sketchybar](docs/sketchybar/README.md)
+- [menubarplayer](docs/menubarplayer/README.md)
 
 ## Project Repositories
 
@@ -87,3 +90,4 @@ brew install wiggly-sheets/homebrew-tap/sketchybar
 - [Air-Battery](https://github.com/wiggly-sheets/Air-Battery)
 - [JankyBorders](https://github.com/wiggly-sheets/JankyBorders)
 - [SketchyBar](https://github.com/wiggly-sheets/SketchyBar)
+- [MenuBarPlayer](https://github.com/wiggly-sheets/MenuBarPlayer)
