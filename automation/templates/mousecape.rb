@@ -10,7 +10,7 @@ cask "mousecape" do
 
   url "https://github.com/wiggly-sheets/Mousecape-swiftUI/releases/download/v#{version}/Mousecape-#{version}-#{arch}.dmg"
   name "Mousecape"
-  desc "Customize macOS system cursors with themes, imports and a built-in editor"
+  desc "Customize system cursors with themes, imports and a built-in editor"
   homepage "https://github.com/wiggly-sheets/Mousecape-swiftUI"
 
   depends_on macos: :sonoma
