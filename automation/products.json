@@ -18,6 +18,23 @@
       ]
     },
     {
+      "name": "mousecape",
+      "repo": "wiggly-sheets/Mousecape-swiftUI",
+      "kind": "cask",
+      "template": "automation/templates/mousecape.rb",
+      "target": "Casks/mousecape.rb",
+      "assets": [
+        {
+          "pattern": "Mousecape-{version}-arm64.dmg",
+          "placeholder": "SHA256_ARM_PLACEHOLDER"
+        },
+        {
+          "pattern": "Mousecape-{version}-x86_64.dmg",
+          "placeholder": "SHA256_INTEL_PLACEHOLDER"
+        }
+      ]
+    },
+    {
       "name": "sketchybar-studio",
       "repo": "wiggly-sheets/SketchyBar-Studio",
       "kind": "cask",
