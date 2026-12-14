@@ -2,9 +2,9 @@
 cask "menutitle" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.1.7"
-  sha256 arm:   "fa2f938bcecf484abae85e5be9e18f331e76e24b679cf1f07986c982ed425a25",
-         intel: "94d208fc133afabbe5c61fee9b2cfa4ac436d2d7a675f697404bd5f9deff5138"
+  version "1.1.8"
+  sha256 arm:   "236d01efa068c75ca81d36653464262527ed13f4abda62f6195a636d0d1ea1aa",
+         intel: "56d1e7e39a00a0b68932ff8af798d82dc7dad0581c8ff210b137fc6dac5d219f"
 
   url "https://github.com/wiggly-sheets/menutitle/releases/download/v#{version}/MenuTitle-#{version}-#{arch}.dmg"
   name "MenuTitle"
