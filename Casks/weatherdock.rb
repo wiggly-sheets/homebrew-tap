@@ -2,9 +2,9 @@
 cask "weatherdock" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "3.2.1"
-  sha256 arm:   "1e5ee5731ac6da443819e20d6f9948c7aa9c632cfa8a800bf2affa6baaa0a654",
-         intel: "75d7354fa76b78add9cb3dcab239be11c622612f92635744f4fdb8de7d6c99e6"
+  version "3.2.2"
+  sha256 arm:   "a0cd6b780c23a5a0210d1eb269cfcd67a8ec76518e567ebb751a8f0eed216962",
+         intel: "e272ec43a93a9208e76a42b26c0c597c2019d17319875b0c21ecf1ba37e117a9"
 
   url "https://github.com/wiggly-sheets/WeatherDock/releases/download/v#{version}/WeatherDock-#{version}-#{arch}.dmg"
   name "WeatherDock"
