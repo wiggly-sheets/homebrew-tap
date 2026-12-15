@@ -281,6 +281,23 @@
           "placeholder": "SHA256_PLACEHOLDER"
         }
       ]
+    },
+    {
+      "name": "curtaincall",
+      "repo": "wiggly-sheets/CurtainCall",
+      "kind": "cask",
+      "template": "automation/templates/curtaincall.rb",
+      "target": "Casks/curtaincall.rb",
+      "assets": [
+        {
+          "pattern": "CurtainCall-{version}-arm64.dmg",
+          "placeholder": "SHA256_ARM_PLACEHOLDER"
+        },
+        {
+          "pattern": "CurtainCall-{version}-x86_64.dmg",
+          "placeholder": "SHA256_INTEL_PLACEHOLDER"
+        }
+      ]
     }
   ]
 }
