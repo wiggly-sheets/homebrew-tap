@@ -10,7 +10,7 @@
 
 cask "iconkeeper" do
   version "0.1.0"
-  sha256 "98505dc52f8f3b8b9f1b04b8485e1d14f76aa46dba3f440aa84e5cb289ab410c"
+  sha256 "cc158d0786c9e9b29bfbf07a0ef61a42c2fe11a44d9104d3811074b5e3b5aab3"
 
   url "https://github.com/wiggly-sheets/Iconkeeper/releases/download/v#{version}/Iconkeeper-#{version}.zip"
   name "Iconkeeper"
