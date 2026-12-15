@@ -268,6 +268,19 @@
           "placeholder": "SHA256_INTEL_PLACEHOLDER"
         }
       ]
+    },
+    {
+      "name": "iconkeeper",
+      "repo": "wiggly-sheets/Iconkeeper",
+      "kind": "cask",
+      "template": "automation/templates/iconkeeper.rb",
+      "target": "Casks/iconkeeper.rb",
+      "assets": [
+        {
+          "pattern": "Iconkeeper-{version}.zip",
+          "placeholder": "SHA256_PLACEHOLDER"
+        }
+      ]
     }
   ]
 }
