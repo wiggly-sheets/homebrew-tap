@@ -2,9 +2,9 @@
 cask "curtaincall" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.0"
-  sha256 arm:   "274840913467318e7e93dafbe92f3d1b5dc51e8166f401b1e5c05a270bb6b727",
-         intel: "da44da3ef9472bdd0c6531d244d629913ea5caf7c5363f3d886fe9b57c830697"
+  version "1.0.1"
+  sha256 arm:   "0302fedf6eda40e22f2fb4e5e782b7e2fa799fb3b0bde3ae51d5b7912a00579c",
+         intel: "c0d28cdc2e67ee56e0b968228ec87b0bbe4a5aa56c996db6e51c8e4ac1c069c1"
 
   url "https://github.com/wiggly-sheets/CurtainCall/releases/download/v#{version}/CurtainCall-#{version}-#{arch}.dmg"
   name "CurtainCall"
