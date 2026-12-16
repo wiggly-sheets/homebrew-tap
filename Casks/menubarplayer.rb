@@ -2,9 +2,9 @@
 cask "menubarplayer" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.0.0"
-  sha256 arm:   "9eddc4685957345aea3e313f157d69d289bf3de97632467cc67f0c0849d7a92d",
-         intel: "b5fca8b9136dac06c274101255f91ad35a83fa41fe1451158b12530402b174d5"
+  version "2.1.0"
+  sha256 arm:   "fccb811d7e697d407cdbe9c7c20242757cbefeded3d14d2631b03fdb06348fd5",
+         intel: "087459a43b2b28c7e73705da7d9a7dcaf96770670ee7108ff4f407d8c0242a2a"
 
   url "https://github.com/wiggly-sheets/MenuBarPlayer/releases/download/v#{version}/MenuBarPlayer-#{version}-#{arch}.dmg"
   name "MenuBarPlayer"
