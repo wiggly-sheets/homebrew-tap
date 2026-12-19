@@ -2,9 +2,9 @@
 cask "swiftdefaults" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.1.1"
-  sha256 arm:   "a414743cb804b4f2c5348f648737c5fc653209ec3b9aa697ad2af7488a0c48b4",
-         intel: "03a33ba1d97b6b004b460fd815501526544daec50ff3120ef64cd7a9381deb18"
+  version "1.2.0"
+  sha256 arm:   "23d5fedccfd04feb8b5e3c4e4343463ce57aa512f5575ec315cf70648b755fb9",
+         intel: "7b8dc271c50999a0a6722e6c508a8beb09029e1fc70a3bcc744c5dfa013f61aa"
 
   url "https://github.com/wiggly-sheets/swiftdefaults/releases/download/v#{version}/SwiftDefaults-#{version}-#{arch}.dmg"
   name "SwiftDefaults"
