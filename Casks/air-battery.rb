@@ -2,9 +2,9 @@
 cask "air-battery" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.7.0"
-  sha256 arm:   "71b8c727b30809f697f4ba3d343e711c3701daf73454bfab1320e87e2eb292e2",
-         intel: "035dda2cd06326c42878f52b39922aec9348c77d656b3e4bcbfe649c5b039f1f"
+  version "1.7.1"
+  sha256 arm:   "af2462edfb020d50ce4353caf8bc50c66a79f1d777d04cbfa3a9e44f0bfefb31",
+         intel: "8f044f373466e83659032e577efecf8e0db7715b34fb762b00901a4a40bb8849"
 
   url "https://github.com/wiggly-sheets/Air-Battery/releases/download/v#{version}/AirBattery-#{version}-#{arch}.dmg"
   name "AirBattery"
