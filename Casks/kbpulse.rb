@@ -3,8 +3,8 @@ cask "kbpulse" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
   version "1.1.0"
-  sha256 arm:   "03257012e52073aced95c1a6bc98f9a1d4b1379afee570cbb9144bf6ad1e5183",
-         intel: "804310892c2c41183d0bcd06984665c9c3997ec917a14bd9bcd14bfebb088837"
+  sha256 arm:   "8090c34ee728a5cec995d00e14f2f49c52133fc33b39ad2ac6560e131618900f",
+         intel: "f0983de672f01a0128ce4ab238325af9ea35d4003aa882e4c51667172a969d92"
 
   url "https://github.com/wiggly-sheets/KBPulse/releases/download/v#{version}/KBPulse-#{version}-#{arch}.dmg"
   name "KBPulse"
