@@ -2,9 +2,9 @@
 cask "wallpaper-selector" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.1.1"
-  sha256 arm:   "b4748aa889c4c06433d1aba05583006db979b644e2ade9ec0a20953a5dd20c96",
-         intel: "97f7993c7e9e99d1cc9488516634b731b58d355057afda229b15d18ca1a2a6b1"
+  version "1.2.0"
+  sha256 arm:   "e2f6ca3a4bc8a81db91f769698d48c1f8b67080aaa7b15f97df84b148c606926",
+         intel: "be98070b9777d0899a116d1e96c73c73f5d160bfd043e29e5915567a7fca1d75"
 
   url "https://github.com/wiggly-sheets/wallpaper-selector/releases/download/v#{version}/WallpaperSelector-#{version}-#{arch}.dmg"
   name "Wallpaper Selector"
