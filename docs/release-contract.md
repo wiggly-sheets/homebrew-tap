@@ -21,7 +21,7 @@ Every product repository offers the targets below. A call of `make` without a ta
 | `test` | Runs the changelog check and the test suite. | All |
 | `verify` | Checks the built artifact offline: architecture, version, signature, and any product-specific content. | All |
 | `run` | Builds the launchable artifact, installs it and launches it. | All |
-| `install` | Builds and copies the artifact into `$(HOME)/Applications`; tfm installs its binary with `install.sh`. | All |
+| `install` | Builds and copies the artifact into `/Applications`; tfm installs its binary with `install.sh`. | All |
 | `app` | Builds the application bundle of the product. | Every product with a bundle |
 | `app-arm` | Builds the application bundle for arm64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse, AirBattery, SketchyBar Studio |
 | `app-intel` | Builds the application bundle for x86_64. | fluor, spacemap, SwiftDefaults, Wallpaper Selector, MenuTitle, Leader Key, KBPulse, AirBattery, SketchyBar Studio |
@@ -40,14 +40,13 @@ The targets of a product repository are the interface of the estate. A person, o
 ## The development loop
 
 `make run` is the same outcome in every product: the launchable artifact is
-built, installed into `$(HOME)/Applications`, and launched. `make install` does
+built, installed into `/Applications`, and launched. `make install` does
 the same without launching. A product may override `INSTALL_DIR` on the command
-line, but the default is the user Applications folder, so no target needs
-`sudo` and a local build never replaces a Homebrew install.
+line, but the default is `/Applications`, so a local build and a Homebrew install share one place.
 
 The app may treat `/Applications` and `~/Applications` alike. The Homebrew cask
 installs into `/Applications`; a local `make run` installs into
-`~/Applications`. spaces-renamer and spacemap accept both paths, so a local run
+`/Applications`. spaces-renamer and spacemap accept both paths, so a local run
 is not treated as a staging build.
 
 `make verify` never builds. It checks the artifact that is already on disk,
@@ -228,7 +227,7 @@ The workflow never writes into the tap and never touches another repository.
 - `make help` lists the targets of the repository, and the list holds every target of the table above that the product offers.
 - `make test` runs the changelog check and the suite, and it fails when either fails.
 - `make app` then `make verify` checks the artifact that CI will ship.
-- `make run` installs the app into `~/Applications` and launches it.
+- `make run` installs the app into `/Applications` and launches it.
 - `make release-artifacts VERSION=1.2.3` builds the assets, verifies the checksum, and the produced files carry the names of the table above.
 - The release carries an arm64 and an x86_64 artifact for every product that can run on Intel. A product that cannot run on Intel carries `depends_on arch: :arm64` in its cask.
 - `make release-notes VERSION=1.2.3` prints the changelog section, and it fails when the section is missing or empty.
