@@ -2,9 +2,9 @@
 cask "sketchybar-studio" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.1.0"
-  sha256 arm:   "08b9a7d5697dd9577516d154e06895cc5ceb994720230802bdad8639c080bf55",
-         intel: "6a5258fbfbde850563b25a5033377dbe42473e15fd876d2eea0d8a353b13be42"
+  version "1.2.0"
+  sha256 arm:   "e6461636094ac9be08ce2808d1f50a378520749edcafbee9454b62fadfbef9a0",
+         intel: "d794025fb44a01a753102706ba015fc1559f830edd44a3b1cfe2d8f8de92f5a0"
 
   url "https://github.com/wiggly-sheets/SketchyBar-Studio/releases/download/v#{version}/SketchyBarStudio-#{version}-#{arch}.dmg"
   name "SketchyBar Studio"

@@ -2,9 +2,9 @@
 cask "leader-key" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.18.2"
-  sha256 arm:   "56d1e235bf7ed2af77aa3f06e5fd57b0c10cb581796b2a267e26ef0108b7369b",
-         intel: "268ee6fe84d66a48af2de4f36c5884f8ec6281ca17e2e4a607ad8ad366cd0b40"
+  version "1.18.3"
+  sha256 arm:   "9c698911ec3523731f82eb94249a821e1b805e55a6471651411afa3e7719e273",
+         intel: "94194eb00583518b703ea9a88609888b426597f0acf76ed6c8d205d61020791e"
 
   url "https://github.com/wiggly-sheets/LeaderKey/releases/download/v#{version}/LeaderKey-#{version}-#{arch}.dmg"
   name "Leader Key"

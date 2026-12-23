@@ -2,9 +2,9 @@
 cask "spacemap" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "2.4.0"
-  sha256 arm:   "dd46cb959fb2a9bd07120dd5d4ae8ac0b9df2808842148520cf44202c1e10169",
-         intel: "52a1000fd989f48e8e8371c872265aea115b5b1aedccf104ac1d5db95cbcb649"
+  version "2.5.0"
+  sha256 arm:   "677ed0c24e42a66d800622a2e8d922be92fd5dd8588f07bc2458e37e69c95f3f",
+         intel: "ab6afed87f09312989690ad3abaeb450c39a7938ff743c31362f159dcd248bdf"
 
   url "https://github.com/wiggly-sheets/Spacemap/releases/download/v#{version}/spacemap-#{version}-#{arch}.dmg"
   name "Spacemap"

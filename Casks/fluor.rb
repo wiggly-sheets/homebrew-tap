@@ -2,9 +2,9 @@
 cask "fluor" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "2.8.1"
-  sha256 arm:   "4a7c85f701693fbfe967c9da282ff8d3fc7641d18f591b3fd63c98b636150891",
-         intel: "7d7aec570b17a911afa4ae19281654227ce15d1dc883169558e822a4c8b4ea6e"
+  version "2.8.2"
+  sha256 arm:   "975a0388cf7bbf2ddb5c1842065663dd1d799a1f08ea72c9e6f6d4d60affe563",
+         intel: "1451fdc6f4efea91f83b2211cd93deccf71b5a023c2f322d1e168394156363a0"
 
   url "https://github.com/wiggly-sheets/Fluor/releases/download/v#{version}/Fluor-#{version}-#{arch}.dmg"
   name "Fluor"
