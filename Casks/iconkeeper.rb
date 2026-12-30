@@ -9,8 +9,8 @@
 #   brew install --cask wiggly-sheets/homebrew-tap/iconkeeper
 
 cask "iconkeeper" do
-  version "0.3.0"
-  sha256 "b404d193f88573e4ae96321d869bc72f88b33cb7702afec7836bad0d5affb846"
+  version "0.3.1"
+  sha256 "66649a477aa2d1e330875a6235a39265b8198e3d6293e33d1ca14f583a64b8cc"
 
   url "https://github.com/wiggly-sheets/Iconkeeper/releases/download/v#{version}/Iconkeeper-#{version}.zip"
   name "Iconkeeper"
