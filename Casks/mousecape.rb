@@ -2,9 +2,9 @@
 cask "mousecape" do
   arch = on_arch_conditional arm: "arm64", intel: "x86_64"
 
-  version "1.3.0"
-  sha256 arm:   "9a12b4fdbc93e7ae5280a64368e1f8a8d5ef2ef1b1e1e37ee7715f3e4118474f",
-         intel: "6a9544c62a6686eb367a64547c25cc3ac7f1ce44f682b2dbf8c7762385270a00"
+  version "1.3.1"
+  sha256 arm:   "77a12e98412a21fdacd01fabacacc6dbe546cb10c65054ba015c193d0b39eb0e",
+         intel: "65abf20b6299f1f157fcb64279f4f4c3775e7509c288bf9755445cc5899731ef"
 
   url "https://github.com/wiggly-sheets/Mousecape-swiftUI/releases/download/v#{version}/Mousecape-#{version}-#{arch}.dmg"
   name "Mousecape"
